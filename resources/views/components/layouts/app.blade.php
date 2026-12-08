@@ -35,7 +35,7 @@
             @unless ($isEmbedded)
                 <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
                     <div class="ui-shell flex min-h-16 flex-wrap items-center justify-between gap-3 py-3">
-                        <a href="{{ url('/') }}" class="group inline-flex items-center">
+                        <a href="{{ route('reservation.ctn') }}" class="group inline-flex items-center">
                             <img
                                 src="{{ asset('images/logo-yesmin-tours.png') }}"
                                 alt="Yesmin Tours"
@@ -85,10 +85,6 @@
                                 <a class="ui-button-secondary" href="{{ route('reservation.ctn') }}">
                                     <x-icon name="ship" />
                                     <span>Ferry Booking</span>
-                                </a>
-                                <a class="inline-flex items-center gap-2 px-3 py-2 font-semibold text-slate-700 hover:text-primary-700" href="{{ route('login') }}">
-                                    <x-icon name="log-in" />
-                                    <span>Log in</span>
                                 </a>
                                 @if (\Illuminate\Support\Facades\Schema::hasTable('users') && ! \App\Models\User::query()->exists())
                                     <a class="ui-button-primary" href="{{ route('register') }}">
