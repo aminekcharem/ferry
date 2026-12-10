@@ -566,7 +566,14 @@ class CtnReservationMessageTest extends TestCase
             ->assertSee('Favorite ferry company')
             ->assertSee('CTN')
             ->assertSee('Message test')
-            ->assertSee('data-copy-passenger', false);
+            ->assertSee('data-copy-passenger', false)
+            ->assertDontSee('backoffice-reservation-edit-form', false);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('backoffice.ctn-reservations.edit', $message))
+            ->assertOk()
+            ->assertSee('backoffice-reservation-edit-form', false)
+            ->assertSee('Edit reservation');
     }
 
     public function test_opening_ctn_reservation_marks_it_as_viewed(): void
@@ -614,6 +621,40 @@ class CtnReservationMessageTest extends TestCase
             ->assertOk()
             ->assertSee('Reservation confirmed with the customer.')
             ->assertSee('Agent CTN');
+    }
+
+    public function test_authenticated_user_can_update_reservation_details_and_history_is_recorded(): void
+    {
+        $user = User::factory()->create(['name' => 'Editor CTN']);
+        $message = CtnReservationMessage::create($this->modelPayload());
+
+        $this->actingAs($user)
+            ->patch(route('backoffice.ctn-reservations.update', $message), $this->validPayload([
+                'customer_name' => 'Updated Client',
+                'customer_email' => 'updated@example.com',
+                'customer_phone' => '+216 55 111 222',
+                'customer_message' => 'Updated message',
+                'outward_passengers' => [2, 0, 0, 0, 0, 0],
+                'outward_cabins' => ['suite_office_lounge' => 1],
+                'height_acceptance' => '1',
+            ]))
+            ->assertRedirect(route('backoffice.ctn-reservations.show', $message, absolute: false));
+
+        $this->assertDatabaseHas('ctn_reservation_messages', [
+            'id' => $message->id,
+            'customer_name' => 'Updated Client',
+            'customer_email' => 'updated@example.com',
+        ]);
+        $this->assertDatabaseHas('ctn_reservation_status_notes', [
+            'ctn_reservation_message_id' => $message->id,
+            'user_id' => $user->id,
+            'from_status' => 'pending',
+            'to_status' => 'pending',
+        ]);
+
+        $historyNote = $message->fresh()->statusNotes()->latest()->first();
+        $this->assertStringContainsString('Suite office or lounge, large bed with 2+2 separate beds x 1', $historyNote->note);
+        $this->assertStringNotContainsString('"suite_office_lounge"', $historyNote->note);
     }
 
     public function test_backoffice_can_filter_reservations_by_received_date_and_status(): void

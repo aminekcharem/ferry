@@ -130,10 +130,16 @@
                                         <div class="mt-1 text-xs text-slate-500">{{ $message->created_at->format('H:i') }}</div>
                                     </td>
                                     <td class="px-5 py-4 text-right">
-                                        <a href="{{ route('backoffice.ctn-reservations.show', $message) }}" class="ui-button-secondary">
-                                            <x-icon name="eye" />
-                                            <span>Open</span>
-                                        </a>
+                                        <div class="flex flex-wrap justify-end gap-2">
+                                            <a href="{{ route('backoffice.ctn-reservations.show', $message) }}" class="ui-button-secondary">
+                                                <x-icon name="eye" />
+                                                <span>Open</span>
+                                            </a>
+                                            <a href="{{ route('backoffice.ctn-reservations.edit', $message) }}#edit-reservation" class="ui-button-primary">
+                                                <x-icon name="pencil" />
+                                                <span>Edit</span>
+                                            </a>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach
