@@ -101,6 +101,8 @@ class CtnReservationMessageController extends Controller
             'return_country' => $isRoundTrip ? ($data['return_country'] ?? null) : null,
             'return_date' => $isRoundTrip ? ($data['return_date'] ?? null) : null,
             'return_passengers' => $isRoundTrip ? ($data['return_passengers'] ?? null) : null,
+            'outward_cabins' => $data['outward_cabins'] ?? [],
+            'return_cabins' => $isRoundTrip ? ($data['return_cabins'] ?? []) : null,
             'vehicle_custom_dimensions' => $hasVehicleDimensions,
             'vehicle_length' => $hasVehicleDimensions ? ($data['vehicle_length'] ?? null) : null,
             'vehicle_width' => $hasVehicleDimensions ? ($data['vehicle_width'] ?? null) : null,

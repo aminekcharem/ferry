@@ -1,5 +1,19 @@
 @php
     $passengerLabels = ['Senior', 'Adult', 'Youth', 'Child', 'Baby', 'Newborn'];
+    $cabinLabels = [
+        'suite_office_lounge' => 'Suite office or lounge, large bed with 2+2 separate beds',
+        'exclusive_4_window' => 'Cabin with private bathroom - 4 beds - with porthole',
+        'exclusive_4_no_window' => 'Cabin with private bathroom - 4 beds - without porthole',
+        'exclusive_2_lower_no_window' => 'Private bathroom cabin - 2 lower beds - without porthole',
+        'shared_4_no_window_female' => 'One bed in a 4-berth cabin - without porthole - female',
+        'shared_4_no_window_male' => 'One bed in a 4-berth cabin - without porthole - male',
+        'shared_4_window_female' => 'One bed in a 4-berth cabin - with porthole - female',
+        'shared_4_window_male' => 'One bed in a 4-berth cabin - with porthole - male',
+        'shared_2_no_window_female' => 'One bed in a 2-berth cabin - without porthole - female',
+        'shared_2_no_window_male' => 'One bed in a 2-berth cabin - without porthole - male',
+        'armchair_deck_7_front' => 'Seat in lounge armchair, deck 7 front (Faut)',
+    ];
+    $formatCabins = fn ($cabins) => collect($cabins ?? [])->filter(fn ($count) => (int) $count > 0)->map(fn ($count, $cabin) => ($cabinLabels[$cabin] ?? $cabin) . ' x ' . $count)->implode(', ') ?: '-';
     $brand = $reservation->vehicle_brand === 'Other' ? $reservation->vehicle_brand_other : $reservation->vehicle_brand;
     $model = $reservation->vehicle_model === 'Other' ? $reservation->vehicle_model_other : $reservation->vehicle_model;
     $fieldStyle = 'padding:10px 12px;border-bottom:1px solid #e5e7eb;vertical-align:top;';
@@ -47,6 +61,14 @@
             @else
                 <p style="margin:10px 0 0;{{ $muted }}">A new ferry reservation request has been submitted from the website.</p>
             @endif
+        </div>
+
+        <div style="{{ $sectionStyle }}">
+            <h2 style="{{ $sectionTitleStyle }}">Cabin types</h2>
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                <tr><td style="{{ $labelStyle }}">Outward</td><td style="{{ $valueStyle }}">{{ $formatCabins($reservation->outward_cabins) }}</td></tr>
+                <tr><td style="{{ $labelStyle }}">Return</td><td style="{{ $valueStyle }}">{{ $formatCabins($reservation->return_cabins) }}</td></tr>
+            </table>
         </div>
 
         <div style="{{ $sectionStyle }}">

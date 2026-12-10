@@ -1432,6 +1432,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const sameReturnDestinationInput = form.querySelector('[data-same-return-destination]');
     const returnPassengers = form.querySelectorAll('[data-return-passenger]');
     const returnPassengerLabel = form.querySelector('[data-return-column-label]');
+    const returnCabinColumn = form.querySelector('[data-return-cabin-column]');
+    const returnCabins = form.querySelectorAll('[data-return-cabin]');
     const trailerReturn = form.querySelector('[data-trailer-return]');
     const passengerDetailsWrapper = form.querySelector('[data-passenger-details-wrapper]');
     const passengerDetails = form.querySelector('[data-passenger-details]');
@@ -2027,7 +2029,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const syncJourneyType = () => {
         const isRoundTrip = isRoundTripSelected();
-        [returnCountry, returnDate, returnPassengerLabel, trailerReturn].forEach((element) => {
+        [returnCountry, returnDate, returnPassengerLabel, returnCabinColumn, trailerReturn].forEach((element) => {
             if (element) {
                 element.hidden = !isRoundTrip;
             }
@@ -2036,6 +2038,12 @@ document.addEventListener('DOMContentLoaded', () => {
             syncReturnCountry();
         }
         returnPassengers.forEach((element) => {
+            element.hidden = !isRoundTrip;
+            element.querySelectorAll('input, button').forEach((field) => {
+                field.disabled = !isRoundTrip;
+            });
+        });
+        returnCabins.forEach((element) => {
             element.hidden = !isRoundTrip;
             element.querySelectorAll('input, button').forEach((field) => {
                 field.disabled = !isRoundTrip;
@@ -2074,6 +2082,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 syncReturnPassengerInput(row);
             }
             renderPassengerDetails();
+        });
+    });
+
+    form.querySelectorAll('[data-cabin-counter-minus], [data-cabin-counter-plus]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const input = button.closest('[data-cabin-direction]')?.querySelector('[data-cabin-count]');
+
+            if (!input || input.disabled) {
+                return;
+            }
+
+            const step = button.matches('[data-cabin-counter-plus]') ? 1 : -1;
+            input.value = Math.min(99, Math.max(0, Number(input.value || 0) + step));
+            input.dispatchEvent(new Event('input', { bubbles: true }));
         });
     });
 
