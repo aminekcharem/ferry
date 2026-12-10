@@ -1377,6 +1377,64 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const backofficeEditForm = document.querySelector('#backoffice-reservation-edit-form');
+
+    if (backofficeEditForm) {
+        const brandSelect = backofficeEditForm.querySelector('#edit_vehicle_brand');
+        const modelSelect = backofficeEditForm.querySelector('#edit_vehicle_model');
+        const yearSelect = backofficeEditForm.querySelector('#edit_vehicle_year');
+
+        const syncBackofficeVehicleOptions = () => {
+            const brand = brandSelect.value;
+            const selectedModel = modelSelect.dataset.selectedValue || modelSelect.value;
+
+            modelSelect.dataset.selectedValue = selectedModel;
+            modelSelect.disabled = !brand;
+            fillSelect(modelSelect, brand === 'Other' ? [] : carCatalog[brand] || [], 'Select model');
+            if (selectedModel && ![...modelSelect.options].some((option) => option.value === selectedModel)) {
+                modelSelect.add(new Option(selectedModel, selectedModel));
+            }
+            if ([...modelSelect.options].some((option) => option.value === selectedModel)) {
+                modelSelect.value = selectedModel;
+            }
+
+            const selectedYear = yearSelect.dataset.selectedYear || yearSelect.value;
+            yearSelect.dataset.selectedYear = selectedYear;
+            fillYearSelect(yearSelect, brand, modelSelect.value, {
+                selectYear: 'Select year',
+                yearNotFound: 'Year not found',
+            });
+            if (selectedYear && ![...yearSelect.options].some((option) => option.value === String(selectedYear))) {
+                yearSelect.add(new Option(String(selectedYear), String(selectedYear)));
+                yearSelect.disabled = false;
+            }
+            yearSelect.value = String(selectedYear || '');
+        };
+
+        brandSelect.dataset.selectedValue = brandSelect.dataset.selectedValue || brandSelect.value;
+        fillSelect(brandSelect, Object.keys(carCatalog).sort(), 'Select brand');
+        if (brandSelect.dataset.selectedValue && ![...brandSelect.options].some((option) => option.value === brandSelect.dataset.selectedValue)) {
+            brandSelect.add(new Option(brandSelect.dataset.selectedValue, brandSelect.dataset.selectedValue));
+        }
+        if ([...brandSelect.options].some((option) => option.value === brandSelect.dataset.selectedValue)) {
+            brandSelect.value = brandSelect.dataset.selectedValue;
+        }
+        syncBackofficeVehicleOptions();
+
+        brandSelect.addEventListener('change', () => {
+            modelSelect.dataset.selectedValue = '';
+            yearSelect.dataset.selectedYear = '';
+            syncBackofficeVehicleOptions();
+        });
+        modelSelect.addEventListener('change', () => {
+            yearSelect.dataset.selectedYear = '';
+            fillYearSelect(yearSelect, brandSelect.value, modelSelect.value, {
+                selectYear: 'Select year',
+                yearNotFound: 'Year not found',
+            });
+        });
+    }
+
     const copyText = async (text) => {
         if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(text);

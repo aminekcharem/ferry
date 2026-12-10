@@ -47,8 +47,12 @@ Route::middleware('auth')->group(function (): void {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     Route::get('/backoffice/reservations-ctn', [CtnReservationMessageController::class, 'index'])
         ->name('backoffice.ctn-reservations.index');
+    Route::get('/backoffice/reservations-ctn/{ctnReservationMessage}/edit', [CtnReservationMessageController::class, 'edit'])
+        ->name('backoffice.ctn-reservations.edit');
     Route::get('/backoffice/reservations-ctn/{ctnReservationMessage}', [CtnReservationMessageController::class, 'show'])
         ->name('backoffice.ctn-reservations.show');
+    Route::patch('/backoffice/reservations-ctn/{ctnReservationMessage}', [CtnReservationMessageController::class, 'update'])
+        ->name('backoffice.ctn-reservations.update');
     Route::patch('/backoffice/reservations-ctn/{ctnReservationMessage}/status', [CtnReservationMessageController::class, 'updateStatus'])
         ->name('backoffice.ctn-reservations.update-status');
     Route::middleware('admin')->prefix('/backoffice/settings')->name('backoffice.settings.')->group(function (): void {
