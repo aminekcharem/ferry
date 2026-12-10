@@ -36,6 +36,19 @@ class StoreCtnReservationMessageRequest extends FormRequest
         'Palermo (Sizilien) - Tunesien',
         'Marseille - Tunesien',
     ];
+    private const CABIN_TYPES = [
+        'suite_office_lounge',
+        'exclusive_4_window',
+        'exclusive_4_no_window',
+        'exclusive_2_lower_no_window',
+        'shared_4_no_window_female',
+        'shared_4_no_window_male',
+        'shared_4_window_female',
+        'shared_4_window_male',
+        'shared_2_no_window_female',
+        'shared_2_no_window_male',
+        'armchair_deck_7_front',
+    ];
 
     public function authorize(): bool
     {
@@ -62,6 +75,10 @@ class StoreCtnReservationMessageRequest extends FormRequest
             'return_passengers.*' => ['required', 'integer', 'min:0', 'max:99'],
             'passenger_details' => ['nullable', 'array'],
             'passenger_details.*' => ['array'],
+            'outward_cabins' => ['nullable', 'array:' . implode(',', self::CABIN_TYPES)],
+            'outward_cabins.*' => ['integer', 'min:0', 'max:99'],
+            'return_cabins' => ['nullable', 'array:' . implode(',', self::CABIN_TYPES)],
+            'return_cabins.*' => ['integer', 'min:0', 'max:99'],
             'vehicle_brand' => ['required', 'string', 'max:100'],
             'vehicle_brand_other' => ['nullable', 'required_if:vehicle_brand,Other', 'string', 'max:100'],
             'vehicle_model' => ['required', 'string', 'max:100'],

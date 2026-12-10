@@ -40,6 +40,29 @@
             'remove_return_passenger' => 'Remove return passenger',
             'add_return_passenger' => 'Add return passenger',
             'passenger_details' => 'Passenger details',
+            'cabins' => 'Available cabin types',
+            'cabins_help' => 'Select the cabin type for each journey.',
+            'cabin_outward' => 'Outward cabin',
+            'cabin_return' => 'Return cabin',
+            'remove_cabin' => 'Remove cabin',
+            'add_cabin' => 'Add cabin',
+            'cabin_types' => [
+                'suite' => ['title' => 'Suite', 'options' => [['value' => 'suite_office_lounge', 'label' => 'Suite office or lounge, large bed with 2+2 separate beds']]],
+                'exclusive' => ['title' => 'Exclusive Cabin', 'options' => [
+                    ['value' => 'exclusive_4_window', 'label' => 'Cabin with private bathroom - 4 beds - with porthole'],
+                    ['value' => 'exclusive_4_no_window', 'label' => 'Cabin with private bathroom - 4 beds - without porthole'],
+                    ['value' => 'exclusive_2_lower_no_window', 'label' => 'Private bathroom cabin - 2 lower beds - without porthole'],
+                ]],
+                'shared' => ['title' => 'Shared Cabin', 'options' => [
+                    ['value' => 'shared_4_no_window_female', 'label' => 'One bed in a 4-berth cabin - without porthole - female'],
+                    ['value' => 'shared_4_no_window_male', 'label' => 'One bed in a 4-berth cabin - without porthole - male'],
+                    ['value' => 'shared_4_window_female', 'label' => 'One bed in a 4-berth cabin - with porthole - female'],
+                    ['value' => 'shared_4_window_male', 'label' => 'One bed in a 4-berth cabin - with porthole - male'],
+                    ['value' => 'shared_2_no_window_female', 'label' => 'One bed in a 2-berth cabin - without porthole - female'],
+                    ['value' => 'shared_2_no_window_male', 'label' => 'One bed in a 2-berth cabin - without porthole - male'],
+                ]],
+                'armchair' => ['title' => 'Armchair', 'options' => [['value' => 'armchair_deck_7_front', 'label' => 'Seat in lounge armchair, deck 7 front (Faut)']]],
+            ],
             'vehicle' => 'Vehicle',
             'vehicle_help' => 'Technical information and owner details.',
             'brand' => 'Brand',
@@ -176,6 +199,29 @@
             'remove_return_passenger' => 'Retirer un passager retour',
             'add_return_passenger' => 'Ajouter un passager retour',
             'passenger_details' => 'Details des passagers',
+            'cabins' => 'Types de cabines disponibles',
+            'cabins_help' => 'Selectionnez le type de cabine pour chaque trajet.',
+            'cabin_outward' => 'Cabine aller',
+            'cabin_return' => 'Cabine retour',
+            'remove_cabin' => 'Retirer une cabine',
+            'add_cabin' => 'Ajouter une cabine',
+            'cabin_types' => [
+                'suite' => ['title' => 'Suite', 'options' => [['value' => 'suite_office_lounge', 'label' => 'Suite Bureau ou Salon, grand lit avec 2+2 lits separes']]],
+                'exclusive' => ['title' => 'Cabine Exclusive', 'options' => [
+                    ['value' => 'exclusive_4_window', 'label' => 'Cabine avec sanitaires prives - 4 lits - avec hublot'],
+                    ['value' => 'exclusive_4_no_window', 'label' => 'Cabine avec sanitaires prives - 4 lits - sans hublot'],
+                    ['value' => 'exclusive_2_lower_no_window', 'label' => 'Cabine avec sanitaires prives - 2 lits bas - sans hublot'],
+                ]],
+                'shared' => ['title' => 'Cabine Partagee', 'options' => [
+                    ['value' => 'shared_4_no_window_female', 'label' => 'Un lit dans une cabine a 4 - sans hublot - femme'],
+                    ['value' => 'shared_4_no_window_male', 'label' => 'Un lit dans une cabine a 4 - sans hublot - homme'],
+                    ['value' => 'shared_4_window_female', 'label' => 'Un lit dans une cabine a 4 - avec hublot - femme'],
+                    ['value' => 'shared_4_window_male', 'label' => 'Un lit dans une cabine a 4 - avec hublot - homme'],
+                    ['value' => 'shared_2_no_window_female', 'label' => 'Un lit dans une cabine a 2 - sans hublot - femme'],
+                    ['value' => 'shared_2_no_window_male', 'label' => 'Un lit dans une cabine a 2 - sans hublot - homme'],
+                ]],
+                'armchair' => ['title' => 'Fauteuil', 'options' => [['value' => 'armchair_deck_7_front', 'label' => 'Place assise en salon fauteuil pont 7 Avant (Faut)']]],
+            ],
             'vehicle' => 'Vehicule',
             'vehicle_help' => 'Informations techniques et coordonnees du proprietaire.',
             'brand' => 'Marque',
@@ -312,6 +358,29 @@
             'remove_return_passenger' => 'Rueckfahrt-Passagier entfernen',
             'add_return_passenger' => 'Rueckfahrt-Passagier hinzufuegen',
             'passenger_details' => 'Passagierdetails',
+            'cabins' => 'Verfuegbare Kabinentypen',
+            'cabins_help' => 'Waehlen Sie den Kabinentyp fuer jede Fahrt.',
+            'cabin_outward' => 'Kabine Hinfahrt',
+            'cabin_return' => 'Kabine Rueckfahrt',
+            'remove_cabin' => 'Kabine entfernen',
+            'add_cabin' => 'Kabine hinzufuegen',
+            'cabin_types' => [
+                'suite' => ['title' => 'Suite', 'options' => [['value' => 'suite_office_lounge', 'label' => 'Suite Buero oder Salon, grosses Bett mit 2+2 getrennten Betten']]],
+                'exclusive' => ['title' => 'Exklusive Kabine', 'options' => [
+                    ['value' => 'exclusive_4_window', 'label' => 'Kabine mit privatem Bad - 4 Betten - mit Bullauge'],
+                    ['value' => 'exclusive_4_no_window', 'label' => 'Kabine mit privatem Bad - 4 Betten - ohne Bullauge'],
+                    ['value' => 'exclusive_2_lower_no_window', 'label' => 'Kabine mit privatem Bad - 2 untere Betten - ohne Bullauge'],
+                ]],
+                'shared' => ['title' => 'Geteilte Kabine', 'options' => [
+                    ['value' => 'shared_4_no_window_female', 'label' => 'Ein Bett in einer 4er-Kabine - ohne Bullauge - Frau'],
+                    ['value' => 'shared_4_no_window_male', 'label' => 'Ein Bett in einer 4er-Kabine - ohne Bullauge - Mann'],
+                    ['value' => 'shared_4_window_female', 'label' => 'Ein Bett in einer 4er-Kabine - mit Bullauge - Frau'],
+                    ['value' => 'shared_4_window_male', 'label' => 'Ein Bett in einer 4er-Kabine - mit Bullauge - Mann'],
+                    ['value' => 'shared_2_no_window_female', 'label' => 'Ein Bett in einer 2er-Kabine - ohne Bullauge - Frau'],
+                    ['value' => 'shared_2_no_window_male', 'label' => 'Ein Bett in einer 2er-Kabine - ohne Bullauge - Mann'],
+                ]],
+                'armchair' => ['title' => 'Sessel', 'options' => [['value' => 'armchair_deck_7_front', 'label' => 'Sitzplatz im Salon-Sessel, Deck 7 vorne (Faut)']]],
+            ],
             'vehicle' => 'Fahrzeug',
             'vehicle_help' => 'Technische Angaben und Halterdaten.',
             'brand' => 'Marke',
@@ -654,6 +723,38 @@
                         <div class="mt-5 ui-panel p-4" data-passenger-details-wrapper hidden>
                             <h3 class="text-base font-bold text-slate-950">{{ $t['passenger_details'] }}</h3>
                             <div class="mt-4 space-y-4" data-passenger-details></div>
+                        </div>
+
+                        <div class="mt-5 ui-panel p-4" data-cabins-panel>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-950">{{ $t['cabins'] }}</h3>
+                                <p class="mt-1 text-sm text-slate-600">{{ $t['cabins_help'] }}</p>
+                            </div>
+                            <div class="mt-4 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200">
+                                <div class="hidden bg-white px-3 pt-3 sm:grid sm:grid-cols-[1fr_auto_auto] sm:items-center sm:gap-3">
+                                    <span aria-hidden="true"></span>
+                                    <span class="w-36 text-center text-xs font-bold uppercase text-slate-500">{{ $t['cabin_outward'] }}</span>
+                                    <span data-return-cabin-column class="w-36 text-center text-xs font-bold uppercase text-slate-500">{{ $t['cabin_return'] }}</span>
+                                </div>
+                                @foreach ($t['cabin_types'] as $cabinGroup)
+                                    <div class="bg-slate-50 px-3 py-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ $cabinGroup['title'] }}</div>
+                                    @foreach ($cabinGroup['options'] as $cabin)
+                                        <div class="grid gap-3 bg-white p-3 sm:grid-cols-[1fr_auto_auto] sm:items-center" data-cabin-row>
+                                            <span class="text-sm font-semibold text-slate-800">{{ $cabin['label'] }}</span>
+                                            @foreach (['outward', 'return'] as $direction)
+                                                <div @if ($direction === 'return') data-return-cabin @endif data-cabin-direction="{{ $direction }}" class="grid grid-cols-[minmax(4.5rem,1fr)_auto] items-center gap-3 sm:block">
+                                                    <span class="text-xs font-bold uppercase text-slate-500 sm:sr-only">{{ $direction === 'outward' ? $t['outward'] : $t['return'] }}</span>
+                                                    <div class="flex items-center gap-2">
+                                                        <button type="button" data-cabin-counter-minus class="h-9 w-9 rounded-md border border-slate-300 text-lg font-bold text-slate-600 hover:bg-slate-100" aria-label="{{ $t['remove_cabin'] }}">-</button>
+                                                        <input type="number" name="{{ $direction }}_cabins[{{ $cabin['value'] }}]" min="0" max="99" value="{{ old($direction . '_cabins.' . $cabin['value'], 0) }}" data-cabin-count class="h-9 w-14 rounded-md border border-slate-300 text-center text-sm font-bold text-slate-950">
+                                                        <button type="button" data-cabin-counter-plus class="h-9 w-9 rounded-md bg-primary text-lg font-bold text-white hover:bg-primary-700" aria-label="{{ $t['add_cabin'] }}">+</button>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @endforeach
+                                @endforeach
+                            </div>
                         </div>
                     </section>
                 </div>

@@ -1,6 +1,20 @@
 <x-layouts.app title="Ferry Request Details">
     @php
         $labels = ['Senior', 'Adult', 'Youth', 'Child', 'Baby', 'Newborn'];
+        $cabinLabels = [
+            'suite_office_lounge' => 'Suite office or lounge, large bed with 2+2 separate beds',
+            'exclusive_4_window' => 'Cabin with private bathroom - 4 beds - with porthole',
+            'exclusive_4_no_window' => 'Cabin with private bathroom - 4 beds - without porthole',
+            'exclusive_2_lower_no_window' => 'Private bathroom cabin - 2 lower beds - without porthole',
+            'shared_4_no_window_female' => 'One bed in a 4-berth cabin - without porthole - female',
+            'shared_4_no_window_male' => 'One bed in a 4-berth cabin - without porthole - male',
+            'shared_4_window_female' => 'One bed in a 4-berth cabin - with porthole - female',
+            'shared_4_window_male' => 'One bed in a 4-berth cabin - with porthole - male',
+            'shared_2_no_window_female' => 'One bed in a 2-berth cabin - without porthole - female',
+            'shared_2_no_window_male' => 'One bed in a 2-berth cabin - without porthole - male',
+            'armchair_deck_7_front' => 'Seat in lounge armchair, deck 7 front (Faut)',
+        ];
+        $formatCabins = fn ($cabins) => collect($cabins ?? [])->filter(fn ($count) => (int) $count > 0)->map(fn ($count, $cabin) => ($cabinLabels[$cabin] ?? $cabin) . ' x ' . $count)->implode(', ') ?: '-';
         $brand = $message->vehicle_brand === 'Other' ? $message->vehicle_brand_other : $message->vehicle_brand;
         $model = $message->vehicle_model === 'Other' ? $message->vehicle_model_other : $message->vehicle_model;
         $infoClass = 'rounded-lg border border-primary-100 bg-white p-4 shadow-sm shadow-primary-900/5';
@@ -138,6 +152,14 @@
                             </tbody>
                         </table>
                     </div>
+                </section>
+
+                <section class="ui-card backoffice-card p-5">
+                    <h2 class="text-xl font-bold text-slate-950">Cabin types</h2>
+                    <dl class="mt-5 grid gap-4 sm:grid-cols-2">
+                        <div class="{{ $infoClass }}"><dt class="text-xs font-bold uppercase text-slate-500">Outward</dt><dd class="mt-1 text-sm font-semibold text-slate-950">{{ $formatCabins($message->outward_cabins) }}</dd></div>
+                        <div class="{{ $infoClass }}"><dt class="text-xs font-bold uppercase text-slate-500">Return</dt><dd class="mt-1 text-sm font-semibold text-slate-950">{{ $formatCabins($message->return_cabins) }}</dd></div>
+                    </dl>
                 </section>
 
                 @if (! empty($message->passenger_details))
